@@ -88,10 +88,22 @@ nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .scroll-note { position: absolute; left: 40px; bottom: 20px; font: 700 9px/1 Arial, sans-serif; letter-spacing: 1.5px; writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px; }
 .scroll-note span { display: block; height: 38px; width: 1px; background: var(--ink); }
 
-.ticker { overflow: hidden; background: var(--ink); color: var(--paper); transform: rotate(-1deg); width: 102%; margin-left: -1%; }
-.ticker-track { width: max-content; display: flex; align-items: center; gap: 28px; padding: 15px 0; animation: ticker 22s linear infinite; font: 700 13px/1 Arial, sans-serif; letter-spacing: 1.2px; }
-.ticker i { color: var(--signal); font-style: normal; }
-@keyframes ticker { to { transform: translateX(-50%); } }
+.journal {
+  display: grid;
+  grid-template-columns: 0.7fr repeat(2, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(32px, 5vw, 72px) max(24px, calc((100vw - var(--max)) / 2 + 40px));
+}
+.journal h2, .journal h3 { margin: 0; }
+.journal header p, .journal a { color: var(--signal); }
+.journal article { border-top: 1px solid #71746b; padding-top: 18px; }
+.journal article p { line-height: 1.75; }
+.journal a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .journal { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 1300px) {
   .scroll-note { display: none; }
