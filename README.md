@@ -14,8 +14,8 @@ python -m http.server 8000
 
 ## 修改内容
 
-- 姓名、邮箱与项目列表：编辑 `config.js`
-- 标题、简介、关于文字：编辑 `index.html`
+- 邮箱与社交链接：编辑 `config.js`，同步更新 `index.html` 中的默认链接
+- 标题、简介、项目与关于文字：编辑 `index.html`
 - 颜色与版式：编辑 `styles.css` 顶部的 CSS 变量
 
 ## 部署

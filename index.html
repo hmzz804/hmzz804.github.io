@@ -1,115 +1,98 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HmZz 的个人网站，收录 Flutter 客户端改进、浏览器脚本贡献、NoneBot2 插件与钢琴演奏。" />
-    <meta name="theme-color" content="#f2f0e9" />
-    <title>HmZz — 个人网站</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23141614%22/><text y=%22.73em%22 x=%2250%22 text-anchor=%22middle%22 font-size=%2252%22 fill=%22%23d7ff46%22>H</text></svg>" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="回到首页">HmZz<span class="accent">.</span></a>
-      <nav aria-label="主要导航">
-        <a href="#work">作品</a>
-        <a href="#about">关于</a>
-        <a href="#contact">联系</a>
-      </nav>
-      <button class="menu-button" type="button" aria-expanded="false" aria-label="打开导航菜单">
-        <span></span><span></span>
-      </button>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> HmZz / 南京信息工程大学</p>
-          <h1 id="hero-title">写代码，<br /><span class="title-line">也弹<em>钢琴</em>。</span></h1>
-          <p class="hero-intro">我维护群聊里的匿名回声洞，也给自己用的开源软件写补丁。这里收着我的开发手记、旧手机刷机教程，以及一次钢琴翻弹。</p>
-          <a class="text-link" href="#work">查看作品 <span aria-hidden="true">↘</span></a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101410">
+  <meta name="description" content="HmZz，南京信息工程大学智慧农业专业学生。参与 NUIST++ 校园应用开发，维护 NoneBot 回声洞，记录开源贡献与个人作品。">
+  <title>HmZz — 开源贡献与个人作品</title>
+  <link rel="canonical" href="https://hmzz.site/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101410'/><path stroke='%23d7ff46' stroke-width='5' d='M9 6v20M23 6v20M9 16h14'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="analytics.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top">HmZz<span>.</span></a>
+    <nav aria-label="主要导航">
+      <a href="#nuist">NUIST++</a><a href="#work">开源</a><a href="#about">关于</a><a href="#contact">联系</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <p class="label"><i></i> 南京信息工程大学　/　智慧农业</p>
+        <h1>你好，我是<br>HmZz<span>.</span></h1>
+        <p class="lead">我给校园应用 NUIST++ 写功能，维护群聊里的匿名回声洞，也为日常使用的开源软件修过一些小毛病。</p>
+        <div class="actions"><a class="button" href="#nuist">查看项目 <b>↓</b></a><a href="https://github.com/hmzz804">GitHub ↗</a></div>
+      </div>
+    </section>
+    <section id="nuist" class="paper">
+      <div class="wrap feature">
+        <div>
+          <p class="label">NUIST++　/　Flutter · Dart</p>
+          <h2>把第二课堂<br>放进课表。</h2>
+          <p>以前，查课程和查活动要打开两个应用。我给 NUIST++ 的「学习」页加了 PU 入口，可以查总学时、分项学时和报名进度。</p>
+          <p>报名通过、尚未开始的活动会自动出现在课表里。活动改期或取消后，下一次同步会更新日程。如果网络中断，课表会保留上一次完整的结果。</p>
+          <a class="line" href="https://github.com/DuoHuo/nuist-sta-app/pull/83">第二课堂与课表同步 · #83 已合并 ↗</a>
         </div>
-
-        <div class="hero-visual" aria-label="可通过移动、拖动或轻触探索的数字地形图">
-          <canvas id="terrain" aria-hidden="true"></canvas>
-          <div class="visual-label">
-            <span>FIELD / 001</span>
-            <span class="explore-hint"><i aria-hidden="true"></i><span id="explore-label">MOVE TO EXPLORE</span></span>
+        <div class="demo">
+          <div class="demo-title"><strong>本周课表</strong><small>交互示例</small></div>
+          <div class="week" aria-label="示例课表">
+            <b>周一</b><b>周二</b><b>周三</b><b>周四</b><b>周五</b>
+            <div class="course math">高等数学<small>08:00</small></div>
+            <div class="course english">大学英语<small>10:00</small></div>
+            <div class="course lab">植物学实验<small>08:00</small></div>
+            <div class="course sport">体育<small>14:00</small></div>
+            <div class="course activity">志愿服务<small>PU · 14:00</small></div>
           </div>
-          <div class="visual-mark" aria-hidden="true">H</div>
-        </div>
-        <div class="scroll-note" aria-hidden="true">SCROLL <span></span></div>
-      </section>
-
-      <section class="journal" aria-labelledby="journal-title">
-        <header><p>2026 年 12 月</p><h2 id="journal-title">开发手记</h2></header>
-        <article><h3>下次打开，壁纸还在</h3><p>在 PocketUni 的 Flutter 客户端里，我给设置页加了自定义壁纸。选好图片，退出再打开，上次的选择依然生效。</p><a href="https://github.com/hmzz804/vibe-pu-lite/commit/61eee65182ece602e050539a732cb187a9cd1cc5">看壁纸设置的实现 ↗</a></article>
-        <article><h3>先设倍速，再播放</h3><p>为 OCS 修复雨课堂视频的播放顺序，让普通视频从开始播放时就采用用户选好的速度。</p><a href="https://github.com/ocsjs/ocsjs/commit/2978d6d3e002eab5273c203717c047d6af7c0c3c">看上游提交 ↗</a></article>
-      </section>
-
-      <section class="work section-shell" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="section-number">01 / SELECTED WORK</p>
-          <h2 id="work-title">作品选集</h2>
-          <p>插件、实机教程与演奏录像。</p>
-        </div>
-
-        <div class="project-list" id="project-list"></div>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about-inner section-shell">
-          <p class="section-number">02 / ABOUT</p>
-          <div class="about-grid">
-            <div class="about-intro">
-              <h2 id="about-title">保持好奇，<br />认真行动。</h2>
-              <figure class="profile-photo">
-                <img src="assets/profile.jpg" alt="HmZz 站在群山之间的剪影" width="800" height="600" loading="lazy" />
-                <figcaption><span>PORTRAIT / 2026</span><span>山高路远，步履不停</span></figcaption>
-              </figure>
-            </div>
-            <div class="about-copy">
-              <p>你好，我是 <strong>HmZz</strong>。我喜欢把模糊的问题拆开，把复杂的体验做得简单，再用代码让它真正发生。</p>
-              <p>写回声洞时，我用 Python 处理投稿和审核，用 SQLite 存下群友们的文字。写代码之外，我也喜欢拍照、折腾旧手机，坐下来把喜欢的曲子弹完。</p>
-              <dl class="facts">
-                <div><dt>所在地</dt><dd>中国 · GMT+8</dd></div>
-                <div><dt>学校</dt><dd>南京信息工程大学</dd></div>
-                <div><dt>兴趣</dt><dd>设计 / 开发 / 摄影</dd></div>
-                <div><dt>荣誉</dt><dd>2024 NOIP 江苏赛区二等奖</dd></div>
-                <div><dt>状态</dt><dd>开放合作</dd></div>
-              </dl>
-            </div>
+          <div class="controls" aria-label="模拟活动同步">
+            <button data-day="3" aria-pressed="true">报名通过</button>
+            <button data-day="4" aria-pressed="false">活动改期</button>
+            <button data-day="" aria-pressed="false">同步失败</button>
           </div>
+          <p role="status">报名已通过，志愿服务出现在周三下午。</p>
         </div>
-      </section>
-
-      <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
-        <p class="section-number">03 / CONTACT</p>
-        <div class="contact-row">
-          <h2 id="contact-title">一起做点<br /><em>有意思的事。</em></h2>
-          <div class="contact-actions">
-            <a class="contact-button" id="email-link" href="mailto:hmzz21669@gmail.com">
-              <span>邮件联系</span><span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="social-links" aria-label="社交平台">
-              <a id="github-link" href="https://github.com/hmzz804" target="_blank" rel="noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
-              <a id="bilibili-link" href="https://space.bilibili.com/1641978514" target="_blank" rel="noreferrer"><span>哔哩哔哩</span><span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
+        <aside>
+          <h3>关掉公告，也可以下次再看。</h3>
+          <p>点 × 只收起本次提醒，点「我知道了」才会标记已读。我用连续三次启动的测试，检查旧公告和新公告会在什么时候出现。</p>
+          <a class="line" href="https://github.com/DuoHuo/nuist-sta-app/pull/79">公告提醒 · #79 已合并 ↗</a>
+        </aside>
+      </div>
+    </section>
+    <section id="work" class="wrap block">
+      <h2>其他开源项目</h2>
+      <a class="project" href="https://github.com/hmzz804/nonebot_plugin_cave_rebuilt">
+        <h3>NoneBot 回声洞</h3><p>我维护的匿名投稿插件。用 Python 重写审核与分级权限流程，用 SQLite 保存投稿。</p><span>维护者 ↗</span>
+      </a>
+      <a class="project" href="https://github.com/ocsjs/ocsjs/pulls?q=is%3Apr+author%3Ahmzz804+is%3Amerged">
+        <h3>OCS</h3><p>修复视频倍速生效时机、编辑框读写隐藏文本，以及取消图片下载后仍继续转换等问题。</p><span>6 个 PR 已合并 ↗</span>
+      </a>
+      <a class="project" href="https://github.com/Scwizard/vibe-pu-lite/pull/1">
+        <h3>vibe-pu-lite</h3><p>让自定义壁纸在重启后继续生效，补充离线隐私说明，修复首次启动测试。</p><span>#1 已合并 ↗</span>
+      </a>
+    </section>
+    <section id="about" class="paper">
+      <div class="wrap block about">
+        <img src="assets/profile.jpg" alt="群山之间的 HmZz" loading="lazy" width="800" height="600">
+        <div>
+          <h2>关于我</h2>
+          <p>我在南京信息工程大学读智慧农业。最早用 C++ 练算法，拿过 2024 年 NOIP 江苏赛区二等奖。后来开始用 Python 写机器人插件，现在也用 Flutter 做校园应用。</p>
+          <p>我喜欢拍照，也喜欢给旧设备找点新用途。给华为 P9 刷入 LineageOS 16 时，我把整个过程录了下来。</p>
+          <div class="videos"><a class="line" href="https://www.bilibili.com/video/BV1gG4y117bC">华为 P9 刷机教程 ↗</a>
+          <a href="https://www.bilibili.com/video/BV1YNTW6kEXE">钢琴翻弹《One Last Kiss》 ↗</a></div>
         </div>
-      </section>
-    </main>
-
-    <footer>
-      <a class="wordmark" href="#top">HmZz<span class="accent">.</span></a>
-      <p>© <span id="year"></span> HmZz</p>
-      <button class="back-top" type="button" aria-label="返回顶部">↑</button>
-    </footer>
-
-    <script src="config.js"></script>
-    <script src="analytics.js"></script>
-    <script src="app.js"></script>
-  </body>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" id="contact">
+    <a id="email-link" href="mailto:hmzz21669@gmail.com">hmzz21669@gmail.com ↗</a>
+    <a id="github-link" href="https://github.com/hmzz804">GitHub ↗</a>
+    <a id="bilibili-link" href="https://space.bilibili.com/1641978514">哔哩哔哩 ↗</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
 </html>
