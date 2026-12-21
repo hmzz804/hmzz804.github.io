@@ -5,25 +5,6 @@ email.textContent = config.email + " ↗";
 document.querySelector("#github-link").href = config.socials.github;
 document.querySelector("#bilibili-link").href = config.socials.bilibili;
 
-const activity = document.querySelector(".activity");
-const statusText = document.querySelector("[role=status]");
-const buttons = document.querySelectorAll(".controls button");
-let day = "3";
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
-    if (!button.dataset.day) {
-      statusText.textContent = "同步中断，保留上次的周" + (day === "3" ? "三" : "四") + "下午日程。";
-      return;
-    }
-    day = button.dataset.day;
-    activity.style.gridColumn = day;
-    statusText.textContent = day === "3"
-      ? "报名已通过，志愿服务出现在周三下午。"
-      : "活动改到周四下午，周三的旧日程已移除。";
-  });
-}
-
 const canvas = document.querySelector("#terrain");
 const context = canvas.getContext("2d");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101410">
-  <meta name="description" content="HmZz，南京信息工程大学智慧农业专业学生。参与 NUIST++ 校园应用开发，维护 NoneBot 回声洞，记录开源贡献与个人作品。">
+  <meta name="description" content="HmZz 的个人网站，收录开源项目、开发经历和个人作品。">
   <title>HmZz — 开源贡献与个人作品</title>
   <link rel="canonical" href="https://hmzz.site/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101410'/><path stroke='%23d7ff46' stroke-width='5' d='M9 6v20M23 6v20M9 16h14'/></svg>">
@@ -17,54 +17,24 @@
   <header class="wrap">
     <a class="brand" href="#top">HmZz<span>.</span></a>
     <nav aria-label="主要导航">
-      <a href="#nuist">NUIST++</a><a href="#work">开源</a><a href="#about">关于</a><a href="#contact">联系</a>
+      <a href="#work">开源</a><a href="#about">关于</a><a href="#contact">联系</a>
     </nav>
   </header>
   <main>
     <section class="hero">
       <canvas id="terrain" aria-hidden="true"></canvas>
       <div class="wrap intro">
-        <p class="label"><i></i> 南京信息工程大学　/　智慧农业</p>
+        <p class="label"><i></i> 南京信息工程大学</p>
         <h1>你好，我是<br>HmZz<span>.</span></h1>
-        <p class="lead">我给校园应用 NUIST++ 写功能，维护群聊里的匿名回声洞，也为日常使用的开源软件修过一些小毛病。</p>
-        <div class="actions"><a class="button" href="#nuist">查看项目 <b>↓</b></a><a href="https://github.com/hmzz804">GitHub ↗</a></div>
-      </div>
-    </section>
-    <section id="nuist" class="paper">
-      <div class="wrap feature">
-        <div>
-          <p class="label">NUIST++　/　Flutter · Dart</p>
-          <h2>把第二课堂<br>放进课表。</h2>
-          <p>以前，查课程和查活动要打开两个应用。我给 NUIST++ 的「学习」页加了 PU 入口，可以查总学时、分项学时和报名进度。</p>
-          <p>报名通过、尚未开始的活动会自动出现在课表里。活动改期或取消后，下一次同步会更新日程。如果网络中断，课表会保留上一次完整的结果。</p>
-          <a class="line" href="https://github.com/DuoHuo/nuist-sta-app/pull/83">第二课堂与课表同步 · #83 已合并 ↗</a>
-        </div>
-        <div class="demo">
-          <div class="demo-title"><strong>本周课表</strong><small>交互示例</small></div>
-          <div class="week" aria-label="示例课表">
-            <b>周一</b><b>周二</b><b>周三</b><b>周四</b><b>周五</b>
-            <div class="course math">高等数学<small>08:00</small></div>
-            <div class="course english">大学英语<small>10:00</small></div>
-            <div class="course lab">植物学实验<small>08:00</small></div>
-            <div class="course sport">体育<small>14:00</small></div>
-            <div class="course activity">志愿服务<small>PU · 14:00</small></div>
-          </div>
-          <div class="controls" aria-label="模拟活动同步">
-            <button data-day="3" aria-pressed="true">报名通过</button>
-            <button data-day="4" aria-pressed="false">活动改期</button>
-            <button data-day="" aria-pressed="false">同步失败</button>
-          </div>
-          <p role="status">报名已通过，志愿服务出现在周三下午。</p>
-        </div>
-        <aside>
-          <h3>关掉公告，也可以下次再看。</h3>
-          <p>点 × 只收起本次提醒，点「我知道了」才会标记已读。我用连续三次启动的测试，检查旧公告和新公告会在什么时候出现。</p>
-          <a class="line" href="https://github.com/DuoHuo/nuist-sta-app/pull/79">公告提醒 · #79 已合并 ↗</a>
-        </aside>
+        <p class="lead">我用 Python 写机器人插件，用 Flutter 做校园应用，也给自己常用的开源软件修 bug。</p>
+        <div class="actions"><a class="button" href="#work">查看项目 <b>↓</b></a><a href="https://github.com/hmzz804">GitHub ↗</a></div>
       </div>
     </section>
     <section id="work" class="wrap block">
-      <h2>其他开源项目</h2>
+      <h2>开源项目与贡献</h2>
+      <a class="project" id="nuist" href="https://github.com/DuoHuo/nuist-sta-app/pulls?q=is%3Apr+author%3Ahmzz804+is%3Amerged">
+        <h3>NUIST++</h3><p>接入第二课堂学时查询和活动课表同步，区分公告的临时关闭与确认已读。</p><span>2 个 PR 已合并 ↗</span>
+      </a>
       <a class="project" href="https://github.com/hmzz804/nonebot_plugin_cave_rebuilt">
         <h3>NoneBot 回声洞</h3><p>我维护的匿名投稿插件。用 Python 重写审核与分级权限流程，用 SQLite 保存投稿。</p><span>维护者 ↗</span>
       </a>
@@ -80,7 +50,7 @@
         <img src="assets/profile.jpg" alt="群山之间的 HmZz" loading="lazy" width="800" height="600">
         <div>
           <h2>关于我</h2>
-          <p>我在南京信息工程大学读智慧农业。最早用 C++ 练算法，拿过 2024 年 NOIP 江苏赛区二等奖。后来开始用 Python 写机器人插件，现在也用 Flutter 做校园应用。</p>
+          <p>我就读于南京信息工程大学。最早用 C++ 练算法，拿过 2024 年 NOIP 江苏赛区二等奖。后来开始用 Python 写机器人插件，现在也用 Flutter 做校园应用。</p>
           <p>我喜欢拍照，也喜欢给旧设备找点新用途。给华为 P9 刷入 LineageOS 16 时，我把整个过程录了下来。</p>
           <div class="videos"><a class="line" href="https://www.bilibili.com/video/BV1gG4y117bC">华为 P9 刷机教程 ↗</a>
           <a href="https://www.bilibili.com/video/BV1YNTW6kEXE">钢琴翻弹《One Last Kiss》 ↗</a></div>
